@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libre 2+ ntfy Monitor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="meta" id="statusLabel">Not running</div>
+    <div class="reading" id="readingVal"><span id="mmol">--.-</span> <span class="unit">mmol/L</span></div>
+    <div class="meta" id="readingMeta">Waiting for reading...</div>
+    <div class="chart-wrap">
+      <svg id="chart" class="chart" role="img" aria-label="Glucose graph"></svg>
+      <div class="meta" id="chartEmpty">Graph updates every 2 minutes.</div>
+    </div>
+    <div class="err" id="errorBox"></div>
+    <div class="note" id="notice"></div>
+  </div>
+
+  <div class="card">
+    <h3>LibreLinkUp &amp; ntfy Settings</h3>
+    <label for="email">LibreLinkUp Follower Email</label>
+    <input id="email" type="email" autocomplete="username" maxlength="254" placeholder="follower@example.com" />
+
+    <label for="password">LibreLinkUp Password</label>
+    <input id="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Leave blank if already saved" />
+
+    <div class="row">
+      <div>
+        <label for="region">Region</label>
+        <select id="region">
+          <option value="eu">UK / EU (eu)</option>
+          <option value="eu2">EU2 (eu2)</option>
+          <option value="us">US (us)</option>
+          <option value="au">Australia (au)</option>
+          <option value="ca">Canada (ca)</option>
+        </select>
+      </div>
+      <div>
+        <label for="signalLossMinutes">Signal Loss (mins)</label>
+        <input id="signalLossMinutes" type="number" min="5" max="240" step="1" value="15" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="lowThreshold">Low Alarm (mmol/L)</label>
+        <input id="lowThreshold" type="number" min="1.5" max="8" step="0.1" value="3.9" />
+      </div>
+      <div>
+        <label for="highThreshold">High Alarm (mmol/L)</label>
+        <input id="highThreshold" type="number" min="6" max="25" step="0.1" value="10.0" />
+      </div>
+    </div>
+
+    <label for="ntfyTopic">ntfy Secret Topic Name</label>
+    <input id="ntfyTopic" type="text" maxlength="64" spellcheck="false" autocomplete="off" placeholder="libre- followed by a long random id" />
+
+    <button class="btn-primary" id="startBtn" type="button">Sign In &amp; Start Monitoring</button>
+    <div class="row">
+      <div><button class="btn-test" id="testLowBtn" type="button">Test low sound</button></div>
+      <div><button class="btn-test" id="testHighBtn" type="button">Test high sound</button></div>
+    </div>
+    <p class="meta sound-note">Low uses the ntfy Max channel. High uses the High channel. Each alarm repeats about every 5 minutes and rings three times. Set a different sound on each channel in the topic settings.</p>
+    <button class="btn-stop" id="stopBtn" type="button">Stop Monitoring</button>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

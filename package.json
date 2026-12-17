@@ -1,0 +1,18 @@
+{
+  "name": "libre-ntfy-monitor",
+  "version": "1.0.0",
+  "description": "Local LibreLinkUp glucose dashboard with a graph and ntfy threshold alarms.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "libre-link-unofficial-api": "1.0.0-alpha.7"
+  }
+}
